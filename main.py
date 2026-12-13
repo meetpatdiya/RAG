@@ -1,6 +1,7 @@
 from google import genai
 from dotenv import load_dotenv
 from src.loader import extract_pdf_text , load_pdfs
+from src.embedding import embed_texts
 from src.chunker import create_chhunks
 import os
 
@@ -17,5 +18,9 @@ gemini_model = os.getenv("GEMINI_MODEL")
 
 # PdfData = load_pdfs("Data")
 # print(PdfData)
-print("chunked data")
-print(create_chhunks("Data"))
+
+chunks = create_chhunks("Data")
+chunk_texts = [chunk["text"] for chunk in chunks]
+
+vectors = embed_texts(chunk_texts, task_type="RETRIEVAL_DOCUMENT")
+print(f"Chunks: {len(chunks)}, Vectors: {len(vectors)}, Vector size: {len(vectors[0])}")

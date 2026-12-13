@@ -1,5 +1,12 @@
 from src.loader import load_pdfs
+import re, unicodedata
 
+def clean_text(text):
+    text = unicodedata.normalize("NFKC", text)
+    text = re.sub(r"-\n(\w)", r"\1", text)
+    text = re.sub(r"\s*\n\s*", " ", text)
+    text = re.sub(r"\s{2,}", " ", text)
+    return text.strip()
 
 def create_chhunks(foldername, chunk_size=500, overlap=100):
     """Load documents from foldername (relative to project root) and split into overlapping chunks."""
@@ -13,7 +20,7 @@ def create_chhunks(foldername, chunk_size=500, overlap=100):
     chunk_id = 1
 
     for page in pages:
-        text = page["text"].strip()
+        text = clean_text(page["text"])
         if not text:
             continue
 
@@ -43,6 +50,10 @@ def create_chhunks(foldername, chunk_size=500, overlap=100):
                 break
 
             next_start = end - overlap
+            if next_start > start and text[next_start - 1] != " ":
+                space_idx = text.find(" ", next_start, end)
+                if space_idx != -1:
+                    next_start = space_idx + 1
             start = next_start if next_start > start else end
 
     return chunked_data
