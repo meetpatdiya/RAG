@@ -3,8 +3,7 @@ import os
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 folder_path = os.path.join(BASE_DIR,"data")
-print(BASE_DIR)
-print(folder_path)
+
 def extract_pdf_text():
 
     extracted_data = []
@@ -60,7 +59,7 @@ def load_pdfs(folderName):
                 })
        
         elif ext == ".doc" or ext == ".docx":
-            print(f"Skipping .doc and .docx file or now please use pdfs instead: {filename}")
+            print(f"Skipping .doc and .docx file for now please use pdfs instead: {filename}")
 
     return extracted_data
     

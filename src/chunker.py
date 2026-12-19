@@ -8,14 +8,13 @@ def clean_text(text):
     text = re.sub(r"\s{2,}", " ", text)
     return text.strip()
 
-def create_chhunks(foldername, chunk_size=500, overlap=100):
+def create_chhunks(pages, chunk_size=500, overlap=100):
     """Load documents from foldername (relative to project root) and split into overlapping chunks."""
     if chunk_size <= 0:
         raise ValueError("chunk_size must be positive")
     if overlap < 0 or overlap >= chunk_size:
         raise ValueError("overlap must be >= 0 and < chunk_size")
 
-    pages = load_pdfs(foldername)
     chunked_data = []
     chunk_id = 1
 

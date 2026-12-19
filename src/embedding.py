@@ -1,11 +1,15 @@
 import os
-from sentence_transformers import SentenceTransformer
 
 os.environ["HF_HUB_DISABLE_SYMLINKS_WARNING"] = "1"
+from sentence_transformers import SentenceTransformer
+
 MODEL_NAME = "BAAI/bge-small-en-v1.5"
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 
-model = SentenceTransformer(MODEL_NAME)
+try:
+    model = SentenceTransformer(MODEL_NAME, local_files_only=True)
+except OSError:
+    model = SentenceTransformer(MODEL_NAME)
 
 
 def embed_texts(texts, task_type="RETRIEVAL_DOCUMENT", batch_size=32):
