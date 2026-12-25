@@ -1,32 +1,31 @@
-from google import genai
-from dotenv import load_dotenv
-from src.loader import extract_pdf_text , load_pdfs
+from Scripts.ingest import ingest
 from src.embedding import embed_texts
-from src.chunker import create_chhunks
-from src.vector_store import store_vectors , search_vectors
+from src.vector_store import search_vectors
 from src.generator import generate_answer
-import os
-
-load_dotenv()
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
-gemini_model = os.getenv("GEMINI_MODEL")
 
 
+def main():
+    ingest("Data")
 
-# vectors = embed_texts(chunk_texts, task_type="RETRIEVAL_DOCUMENT")
-# print(f"Chunks: {len(chunks)}, Vectors: {len(vectors)}, Vector size: {len(vectors[0])}")
+    print("\nRAG assistant ready. Type 'exit' or 'quit' to leave.")
+    while True:
+        try:
+            question = input("\nAsk a question: ").strip()
+        except (KeyboardInterrupt, EOFError):
+            print("\nGoodbye!")
+            break
 
-# total = store_vectors(chunks,vectors)
-# print(f"Stored {total} vectors in ChromaDB")
+        if not question:
+            continue
+        if question.lower() in ("exit", "quit", "q"):
+            print("Goodbye!")
+            break
 
-question = "How can RAG be employed?"
-query_vector = embed_texts([question], task_type="RETRIEVAL_QUERY")[0]
-results = search_vectors(query_vector, top_k=3)
+        query_vector = embed_texts([question], task_type="RETRIEVAL_QUERY")[0]
+        results = search_vectors(query_vector, top_k=5)
+        answer = generate_answer(question, results)
+        print(f"\nAnswer:\n{answer}")
 
-for r in results:
-    print(r["source"], f"p.{r['page']}", f"dist={r['distance']:.3f}")
-    print(r["text"])
-    print("---")
 
-answer = generate_answer(question,results)
-print("Answer:",answer)
+if __name__ == "__main__":
+    main()

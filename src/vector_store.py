@@ -39,6 +39,12 @@ def store_vectors(chunks, vectors):
     return collection.count()
 
 
+def get_indexed_sources():
+    """Return the set of source filenames already stored in ChromaDB."""
+    existing = collection.get(include=["metadatas"])
+    return {meta["source"] for meta in existing["metadatas"] if meta and "source" in meta}
+
+
 def search_vectors(query_vector, top_k=3):
     """Find the top_k most similar chunks for a given query embedding vector."""
     results = collection.query(
