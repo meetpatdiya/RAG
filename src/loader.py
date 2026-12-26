@@ -27,19 +27,24 @@ def extract_pdf_text():
             pdf.close()
     return extracted_data
 
-def load_pdfs(folderName):
-    """Load .pdf and .txt files from a folder relative to BASE_DIR."""
-    target_folder = os.path.join(BASE_DIR, folderName)
-    if not os.path.isdir(target_folder):
-        raise FileNotFoundError(f"Folder not found: {target_folder}")
+def load_pdfs(path):
+    """Load .pdf and .txt files from a folder or single file relative to BASE_DIR."""
+    target_path = os.path.join(BASE_DIR, path)
+    if os.path.isfile(target_path):
+        file_paths = [target_path]
+    elif os.path.isdir(target_path):
+        file_paths = [
+            os.path.join(target_path, name)
+            for name in os.listdir(target_path)
+            if os.path.isfile(os.path.join(target_path, name))
+        ]
+    else:
+        raise FileNotFoundError(f"File or folder not found: {target_path}")
 
     extracted_data = []
 
-    for filename in os.listdir(target_folder):
-        file_path = os.path.join(target_folder, filename)
-        if not os.path.isfile(file_path):
-            continue
-
+    for file_path in file_paths:
+        filename = os.path.basename(file_path)
         ext = os.path.splitext(filename)[1].lower()
 
         if ext == ".pdf":

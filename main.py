@@ -2,7 +2,7 @@ from Scripts.ingest import ingest
 from src.embedding import embed_texts
 from src.vector_store import search_vectors
 from src.generator import generate_answer
-
+from src.retriever import retrieve
 
 def main():
     ingest("Data")
@@ -21,8 +21,7 @@ def main():
             print("Goodbye!")
             break
 
-        query_vector = embed_texts([question], task_type="RETRIEVAL_QUERY")[0]
-        results = search_vectors(query_vector, top_k=5)
+        results = retrieve(question)
         answer = generate_answer(question, results)
         print(f"\nAnswer:\n{answer}")
 
