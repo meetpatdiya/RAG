@@ -1,11 +1,11 @@
-from Scripts.ingest import ingest
+from scripts.ingest import ingest
 from src.embedding import embed_texts
 from src.vector_store import search_vectors
 from src.generator import generate_answer
 from src.retriever import retrieve
 
 def main():
-    ingest("Data")
+    ingest("data")
 
     print("\nRAG assistant ready. Type 'exit' or 'quit' to leave.")
     while True:

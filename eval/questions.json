@@ -1,0 +1,162 @@
+[
+  {
+    "id": 1,
+    "type": "fact",
+    "question": "What two types of memory does Retrieval-Augmented Generation (RAG) combine?",
+    "answer": "Pre-trained parametric memory (a seq2seq model) and non-parametric memory (a dense vector index of Wikipedia accessed with a neural retriever).",
+    "source": "IntensiveLNP.pdf",
+    "page": 1
+  },
+  {
+    "id": 2,
+    "type": "fact",
+    "question": "Which two formulations of RAG do the authors compare for marginalizing retrieved documents?",
+    "answer": "RAG-Sequence (uses the same document for the whole sequence) and RAG-Token (can draw a different document for each target token).",
+    "source": "IntensiveLNP.pdf",
+    "page": 3
+  },
+  {
+    "id": 3,
+    "type": "fact",
+    "question": "What architecture is used for the retrieval component in RAG?",
+    "answer": "Dense Passage Retriever (DPR), which uses a bi-encoder architecture with BERT-base document and query encoders.",
+    "source": "IntensiveLNP.pdf",
+    "page": 3
+  },
+  {
+    "id": 4,
+    "type": "fact",
+    "question": "How does RAG handle the FEVER fact verification classification task?",
+    "answer": "It maps FEVER class labels (supports, refutes, or not enough info) to single output tokens and trains directly with claim-class pairs.",
+    "source": "IntensiveLNP.pdf",
+    "page": 5
+  },
+  {
+    "id": 5,
+    "type": "number",
+    "question": "How many parameters does the BART-large generator used in RAG have?",
+    "answer": "400M parameters.",
+    "source": "IntensiveLNP.pdf",
+    "page": 3
+  },
+  {
+    "id": 6,
+    "type": "number",
+    "question": "In human evaluation for Jeopardy question generation, in what percentage of cases was RAG rated more factual than BART?",
+    "answer": "42.7% of cases (compared to 7.1% for BART, over 452 pairs).",
+    "source": "IntensiveLNP.pdf",
+    "page": 6
+  },
+  {
+    "id": 7,
+    "type": "number",
+    "question": "On FEVER, how often is a gold evidence article present in the top 1 and top 10 retrieved articles by RAG?",
+    "answer": "71% of cases for the top 1 retrieved document and 90% of cases in the top 10 retrieved articles.",
+    "source": "IntensiveLNP.pdf",
+    "page": 7
+  },
+  {
+    "id": 8,
+    "type": "number",
+    "question": "How many vectors are stored in RAG's non-parametric memory index?",
+    "answer": "21M vectors (728-dimensional, consisting of 15.3B values).",
+    "source": "IntensiveLNP.pdf",
+    "page": 19
+  },
+  {
+    "id": 9,
+    "type": "fact",
+    "question": "How does Bitcoin prevent double-spending without a trusted third party?",
+    "answer": "By using a peer-to-peer network that timestamps transactions into an ongoing chain of hash-based proof-of-work, where the longest chain represents the majority of CPU power.",
+    "source": "bitcoin.pdf",
+    "page": 1
+  },
+  {
+    "id": 10,
+    "type": "fact",
+    "question": "How is proof-of-work implemented in Bitcoin's timestamp network?",
+    "answer": "By incrementing a nonce in the block until the block's SHA-256 hash begins with the required number of zero bits.",
+    "source": "bitcoin.pdf",
+    "page": 3
+  },
+  {
+    "id": 11,
+    "type": "fact",
+    "question": "In Bitcoin, how does Simplified Payment Verification verify payments without running a full node?",
+    "answer": "By keeping a copy of the block headers of the longest proof-of-work chain and obtaining the Merkle branch linking the transaction to the block it is timestamped in.",
+    "source": "bitcoin.pdf",
+    "page": 5
+  },
+  {
+    "id": 12,
+    "type": "number",
+    "question": "In Bitcoin, when solving for P less than 0.1% (0.001), what value of z is needed when q = 0.10 and when q = 0.30?",
+    "answer": "z = 5 when q = 0.10, and z = 24 when q = 0.30.",
+    "source": "bitcoin.pdf",
+    "page": 8
+  },
+  {
+    "id": 13,
+    "type": "fact",
+    "question": "What two functions does a MapReduce user specify?",
+    "answer": "A map function that processes a key/value pair to generate intermediate key/value pairs, and a reduce function that merges all intermediate values associated with the same intermediate key.",
+    "source": "dean.pdf",
+    "page": 1
+  },
+  {
+    "id": 14,
+    "type": "fact",
+    "question": "In the MapReduce implementation described in the paper, what happens if the single master task dies?",
+    "answer": "Because there is only a single master and failure is unlikely, the implementation aborts the MapReduce computation (though periodic checkpoints could allow restarting).",
+    "source": "dean.pdf",
+    "page": 5
+  },
+  {
+    "id": 15,
+    "type": "number",
+    "question": "In MapReduce, what input size per task and typical M, R, and worker machine counts do the authors use?",
+    "answer": "Roughly 16 MB to 64 MB per task; typically M = 200,000, R = 5,000, and 2,000 worker machines.",
+    "source": "dean.pdf",
+    "page": 6
+  },
+  {
+    "id": 16,
+    "type": "number",
+    "question": "In the MapReduce sort benchmark with backup tasks disabled, how long did the entire computation take and by what percentage did elapsed time increase?",
+    "answer": "1283 seconds, an increase of 44% in elapsed time.",
+    "source": "dean.pdf",
+    "page": 10
+  },
+  {
+    "id": 17,
+    "type": "unanswerable",
+    "question": "What was the total cloud GPU cost in US dollars to train the RAG models?",
+    "answer": "I don't know based on the provided documents.",
+    "source": null,
+    "page": null
+  },
+  {
+    "id": 18,
+    "type": "unanswerable",
+    "question": "Who is the CEO of OpenAI?",
+    "answer": "I don't know based on the provided documents.",
+    "source": null,
+    "page": null
+  },
+  {
+    "id": 19,
+    "type": "unanswerable",
+    "question": "What is the current market price of one Bitcoin in US dollars?",
+    "answer": "I don't know based on the provided documents.",
+    "source": null,
+    "page": null
+  },
+  {
+    "id": 20,
+    "type": "unanswerable",
+    "question": "How does MapReduce compare to Apache Spark 3.5?",
+    "answer": "I don't know based on the provided documents.",
+    "source": null,
+    "page": null
+  }
+]
